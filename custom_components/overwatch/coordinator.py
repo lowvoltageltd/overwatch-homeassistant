@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 import logging
+from typing import TYPE_CHECKING
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -12,6 +13,9 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api import Cameras, OverwatchAPI, OverwatchAuthError, OverwatchError
 from .const import DOMAIN, SCAN_INTERVAL_SECONDS
+
+if TYPE_CHECKING:
+    from .notifications import NotificationListener
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -30,6 +34,8 @@ class OverwatchCoordinator(DataUpdateCoordinator[Cameras]):
             update_interval=timedelta(seconds=SCAN_INTERVAL_SECONDS),
         )
         self.api = api
+        # The entry's notification stream (notifications.py), set once it starts.
+        self.notifications: NotificationListener | None = None
 
     async def _async_update_data(self) -> Cameras:
         try:

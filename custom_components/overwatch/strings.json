@@ -13,22 +13,46 @@
           "token": "Starts with owt_"
         }
       },
+      "moved": {
+        "title": "Is this an Overwatch you added before?",
+        "description": "Overwatch at {url} may be one already set up here at an address that no longer answers. If it is, that entry moves to the new address and keeps its entities, names and areas.",
+        "data": {
+          "entry": "This Overwatch is"
+        }
+      },
       "reauth_confirm": {
         "title": "New Overwatch token",
         "description": "Overwatch at {url} refused the token. Create a new one in Overwatch's settings.",
         "data": {
           "token": "API token"
         }
+      },
+      "reconfigure": {
+        "title": "Change Overwatch's address",
+        "description": "Where Home Assistant reaches Overwatch now. Entities, names and areas stay as they are.",
+        "data": {
+          "url": "Overwatch address",
+          "token": "API token"
+        },
+        "data_description": {
+          "url": "As you open it in a browser, e.g. http://192.168.1.10:8080",
+          "token": "Leave empty to keep the current token"
+        }
       }
     },
     "error": {
       "cannot_connect": "Can't reach Overwatch at that address.",
       "invalid_auth": "Overwatch refused the token.",
-      "invalid_url": "That isn't a valid address."
+      "rate_limited": "Overwatch is refusing attempts from Home Assistant's address for a few minutes. Try again shortly.",
+      "invalid_url": "That isn't a valid address.",
+      "not_overwatch": "That address answered, but not as Overwatch (a sign-in page in front of it, or another service)."
     },
     "abort": {
       "already_configured": "This Overwatch is already set up.",
-      "reauth_successful": "Token updated."
+      "reauth_successful": "Token updated.",
+      "wrong_server": "That's a different Overwatch. Add it as a new one instead.",
+      "reconfigure_successful": "Overwatch's address updated.",
+      "moved": "Overwatch's address updated: the entry you picked uses it now."
     }
   },
   "options": {
@@ -36,10 +60,16 @@
       "init": {
         "title": "Overwatch options",
         "data": {
-          "stream": "Live video"
+          "stream": "Live video",
+          "live_route": "Live video route",
+          "panel_access": "Who can open Overwatch in the sidebar",
+          "notify_targets": "Phones that get notifications"
         },
         "data_description": {
-          "stream": "The sub stream is lighter on phones and slow networks."
+          "stream": "The sub stream is lighter on phones and slow networks.",
+          "live_route": "Automatic uses Overwatch's own WebRTC when it has a router port forward for it, else Home Assistant's (which can fall back to HLS).",
+          "panel_access": "The sidebar panel signs in as the account picked in Overwatch's Settings → Home Assistant.",
+          "notify_targets": "Phones that get Overwatch's notifications. What notifies is set in Overwatch: Settings > Notifications > Home Assistant app."
         }
       }
     }
@@ -49,6 +79,47 @@
       "options": {
         "main": "Main stream (full quality)",
         "sub": "Sub stream (lighter)"
+      }
+    },
+    "live_route": {
+      "options": {
+        "auto": "Automatic",
+        "overwatch": "Overwatch's WebRTC (no fallback)",
+        "home_assistant": "Home Assistant's (HLS fallback)"
+      }
+    },
+    "panel_access": {
+      "options": {
+        "everyone": "Everyone",
+        "admins": "Home Assistant admins only"
+      }
+    },
+    "entry": {
+      "options": {
+        "new": "A different Overwatch: add it"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "detection": {
+        "name": "Detection",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "person": "Person",
+              "vehicle": "Vehicle",
+              "animal": "Animal",
+              "doorbell": "Doorbell",
+              "package": "Package",
+              "face": "Face",
+              "motion": "Motion",
+              "offline": "Offline",
+              "online": "Online",
+              "fault": "Fault"
+            }
+          }
+        }
       }
     }
   }

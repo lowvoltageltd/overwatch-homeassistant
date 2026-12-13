@@ -5,11 +5,11 @@
   "categories": ["security_safety.cameras"],
   "codeowners": ["@abarbarich"],
   "config_flow": true,
-  "dependencies": ["http"],
+  "dependencies": ["http", "websocket_api"],
   "documentation": "https://github.com/lowvoltageltd/overwatch-homeassistant",
   "integration_type": "hub",
-  "iot_class": "local_polling",
+  "iot_class": "local_push",
   "issue_tracker": "https://github.com/lowvoltageltd/overwatch-homeassistant/issues",
   "requirements": [],
-  "version": "0.5.4"
+  "version": "0.7.1"
 }
